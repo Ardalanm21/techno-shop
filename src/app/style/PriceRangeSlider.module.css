@@ -1,0 +1,62 @@
+.sliderContainer {
+    position: relative;
+    width: 100%;
+    height: 20px;
+  }
+  
+  .range {
+    -webkit-appearance: none;
+    appearance: none;
+    position: absolute;
+    width: 100%;
+    height: 5px;
+    background: transparent;
+    pointer-events: none;
+  }
+  
+  .range::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 15px;
+    height: 15px;
+    background: white;
+    border: 1px solid black;
+    /*رنگتوپک*/border-radius: 100%;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    
+}
+/*   
+  .range::-moz-range-thumb {
+    width: 20px;
+    height: 20px;
+    background: red;
+    border-radius: 50%;
+    cursor: pointer;
+    pointer-events: auto;
+    position: relative;
+    z-index: 2;
+    top: 0;
+  } */
+  
+  .rangeLine {
+    position: absolute;
+    height: 5px;
+    background: #e8a20d;
+    /*رنگخطبینتوپ‌ها*//*transform: translateY(-50%);
+    */z-index: 1;
+    border-radius: 5px;
+    -webkit-border-radius: 5px;
+    -moz-border-radius: 5px;
+    -ms-border-radius: 5px;
+    -o-border-radius: 5px;
+}
+  
+  .labels {
+    display: flex;
+    justify-content: space-between;
+    /* margin-top: 25px; */
+    font-size: 14px;
+    color: #333;
+  }

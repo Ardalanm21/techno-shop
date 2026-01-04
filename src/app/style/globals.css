@@ -1,0 +1,219 @@
+@font-face {
+  font-family: "peyda";
+  src: url("/public/fonts/Peyda/PeydaWebFaNum-Medium.woff2");
+}
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+}
+body {
+
+  background-color: #fffcf5;
+  overflow-x: hidden;
+}
+
+.container {
+  width: calc(100% - 20px);
+  max-width: none;
+  margin: 0 auto;
+}
+
+/* ------------------ Swiper Hero ---------------- */
+.swiper-hero {
+  position: relative;
+}
+
+.swiper-hero .swiper-button-prev,
+.swiper-hero .swiper-button-next {
+  position: absolute;
+  top: auto !important;
+  bottom: 20px !important;
+  right: 20px !important;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  text-align: center;
+  font-size: 14px;
+  transition: 300ms;
+  position: absolute;
+  z-index: 1;
+  opacity: 1;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.19) !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(7.8px);
+  -webkit-backdrop-filter: blur(7.8px);
+  border: 1px solid transparent;
+}
+.swiper-hero .swiper-button-prev:hover,
+.swiper-hero .swiper-button-next:hover {
+  border: 1px solid #fff;
+}
+
+
+
+.swiper-hero .swiper-button-next {
+  margin-right: 50px;
+}
+
+.swiper-hero .swiper-navigation-icon {
+  font-size: 14px !important;
+  width: 20px !important;
+  height: 20px !important;
+}
+.swiper-hero .swiper-pagination {
+  margin: 0;
+  left: 20px !important;
+  bottom: 20px !important;
+  color: #fff !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 90px !important;
+  height: 42px;
+  text-align: center;
+  font-size: 14px;
+  transition: 300ms;
+  position: absolute;
+  z-index: 1;
+  opacity: 1;
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.19) !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(7.8px);
+  -webkit-backdrop-filter: blur(7.8px);
+  border: 1px solid transparent;
+  backdrop-filter: blur(10px);
+}
+
+.swiper-hero .swiper-pagination-bullet-active {
+  background-color: #e8a20d !important;
+}
+
+/* ------------------Swiper Category -------------- */
+.swiper-category {
+  position: relative;
+}
+
+.swiper-category .swiper-button-next,
+.swiper-category .swiper-button-prev {
+  color: #fff !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 46px !important;
+  height: 46px !important;
+  text-align: center !important;
+  font-size: 14px !important;
+  transition: 100ms;
+  position: absolute !important;
+  z-index: 2;
+  opacity: 1;
+  cursor: pointer;
+  background: #e8a20d !important;
+  border-radius: 16px;
+  box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(7.8px);
+  -webkit-backdrop-filter: blur(7.8px);
+  border: 1px solid transparent;
+  -webkit-transition: 100ms;
+  -moz-transition: 100ms;
+  -ms-transition: 100ms;
+  -o-transition: 100ms;
+}
+.swiper-category .swiper-button-next:hover,
+.swiper-category .swiper-button-prev:hover{
+  border: 1px solid rgba(255, 255, 255, 0.8);
+}
+.swiper-category .swiper-button-next {
+  left: 10px !important;
+}
+.swiper-category .swiper-button-prev {
+  right: 10px !important;
+}
+.swiper-category .swiper-navigation-icon{
+    width: 20px;
+    height: 20px;
+}
+.swiper-category .swiper-button-disabled{
+    visibility: hidden !important;
+}
+
+/* .swiper-category .swiper-backdrop-button-prev,  */
+.swiper-category .swiper-backdrop-button-next {
+  position: absolute;
+  width: 150px;
+  height: 100%;
+  margin: auto;
+  top: 0;
+  bottom: 0;
+  z-index: 1;
+  opacity: 1;
+  visibility: visible;
+}
+
+/* .swiper-category .swiper-backdrop-button-prev{
+  background: linear-gradient(to right, transparent, #fffcf5);
+} */
+.swiper-category .swiper-backdrop-button-next{
+  background: linear-gradient(to left, transparent, #fffcf5);
+}
+
+.swiper-backdrop-button-next{
+  left: 0;
+}
+/* .swiper-backdrop-button-prev{
+  right: 0;
+} */
+
+.swiper-category   .swiper-button-next.swiper-button-disabled ~ .swiper-backdrop-button-next {
+  opacity: 0 !important;
+  visibility: hidden;
+} 
+/* .swiper-category   .swiper-button-prev.swiper-button-disabled ~ .swiper-backdrop-button-prev {
+  opacity: 0 !important;
+  visibility: hidden;
+}  */
+
+
+body::-webkit-scrollbar {
+  background: #FDF6E6 !important;
+  width: 10px;
+}
+
+
+body::-webkit-scrollbar-thumb {
+  background: #e8a20d !important;
+  border-radius: 4px !important;
+  -webkit-border-radius: 4px !important;
+  -moz-border-radius: 4px !important;
+  -ms-border-radius: 4px !important;
+  -o-border-radius: 4px !important;
+}
+[data-aos] {
+  visibility: hidden;
+}
+
+[data-aos].aos-animate {
+  visibility: visible;
+}
+
+
+

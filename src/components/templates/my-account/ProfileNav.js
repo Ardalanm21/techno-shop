@@ -1,0 +1,144 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import React from "react";
+import { FaCompass } from "react-icons/fa";
+import { FaClipboardList } from "react-icons/fa";
+import { IoMdHeartHalf } from "react-icons/io";
+import { FaDownload } from "react-icons/fa";
+import { FaMapMarkerAlt } from "react-icons/fa";
+import { FaUserAlt } from "react-icons/fa";
+import { IoLogOut } from "react-icons/io5";
+
+import { usePathname, useRouter } from "next/navigation";
+import Swal from "sweetalert2";
+import { TicketIcon } from "@heroicons/react/20/solid";
+
+function ProfileNav() {
+  const path = usePathname();
+  const router = useRouter();
+
+  const logoutHandler = () => {
+    Swal.fire({
+      title: "آیا از خروج از حساب خود اطمینان دارید؟",
+      icon: "warning",
+      showCancelButton: true,
+      confirmButtonText: "آره",
+      cancelButtonText: "خیر",
+    }).then(async (result) => {
+      if (result.isConfirmed) {
+        const res = await fetch("/api/auth/signout", {
+          method: "POST",
+        });
+        if (res.status === 200) {
+          Swal.fire({
+            title: "با موفقیت از اکانت خود خارج شدید",
+            icon: "success",
+            confirmButtonText: "ok",
+          }).then((result) => {
+            router.replace("/");
+          });
+        }
+      }
+    });
+  };
+  return (
+    <>
+      <div className="p-10 pb-2 flex items-center">
+        {/* ---Avatar---- */}
+        <div className="flex pl-5 ml-5 items-center border-l border-neutral-gray-3 shrink-0">
+          <Image
+            className="w-[90px] h-auto rounded-xl shadow-lg shadow-primary ml-5"
+            src={"/images/icon/none-user.jpg"}
+            width={150}
+            height={150}
+            alt="Avatar image"
+          />
+          <div className="flex flex-col ">
+            <span className="text-color_text text-lg  font-bold">
+              user
+            </span>
+            <span className="text-neutral-gray-7 text-sm  font-sans">
+              2 هفته قبل
+            </span>
+          </div>
+        </div>
+        {/* ---Nav-Item-Icons--- */}
+        {path.includes("/my-account") ? (
+          <div className="flex items-center w-full overflow-x-auto overflow-y-hidden">
+            {/* ----dashboard--- */}
+            <Link
+              href={"/my-account"}
+              className="flex flex-col items-center justify-center w-[100px] text-center relative shrink-0 gap-2"
+            >
+              <span>
+                <FaCompass className="text-primary opacity-70 w-8 h-8" />
+              </span>
+              <span className="text-sm  active text-primary">پیشخوان</span>
+            </Link>
+            <div className="w-[1px] bg-neutral-gray-3 h-[90px] mx-6 shrink-0"></div>
+            {/* ----Order---- */}
+            <Link
+              href={"/p-user"}
+              className="flex flex-col items-center justify-center w-[100px] text-center relative shrink-0 gap-2"
+            >
+              <span>
+                <FaClipboardList className="text-primary opacity-70 w-8 h-8" />
+              </span>
+              <span className="text-sm  text-secondary">سفارش‌ها</span>
+            </Link>
+            <div className="w-[1px] bg-neutral-gray-3 h-[90px] mx-6 shrink-0"></div>
+            {/* ---favorite--- */}
+            <Link
+              href={"/my-account/wishlist"}
+              className="flex flex-col items-center justify-center w-[100px] text-center relative shrink-0 gap-2"
+            >
+              <span>
+                <IoMdHeartHalf className="text-primary opacity-70 w-8 h-8" />
+              </span>
+              <span className="text-sm  text-secondary">لیست‌علاقه‌مندی</span>
+            </Link>
+            <div className="w-[1px] bg-neutral-gray-3 h-[90px] mx-6 shrink-0"></div>
+            {/* ---download--- */}
+            <Link
+              href={"/my-account/tickets"}
+              className="flex flex-col items-center justify-center w-[100px] text-center relative shrink-0 gap-2"
+            >
+              <span>
+                <TicketIcon className="text-primary opacity-70 w-8 h-8" />
+              </span>
+              <span className="text-sm text-secondary">تیکت‌ها</span>
+            </Link>
+            <div className="w-[1px] bg-neutral-gray-3 h-[90px] mx-6 shrink-0"></div>
+            {/* ---UserDetails--- */}
+            <Link
+              href={"/my-account/edit-account"}
+              className="flex flex-col items-center justify-center w-[100px] text-center relative shrink-0 gap-2"
+            >
+              <span>
+                <FaUserAlt className="text-primary opacity-70 w-8 h-8" />
+              </span>
+              <span className="text-sm  text-secondary">جزئیات‌حساب</span>
+            </Link>
+            <div className="w-[1px] bg-neutral-gray-3 h-[90px] mx-6 shrink-0"></div>
+            {/* ---Logout--- */}
+            <span
+              onClick={logoutHandler}
+              className="cursor-pointer flex flex-col items-center justify-center w-[100px] text-center relative shrink-0 gap-2"
+            >
+              <span>
+                <IoLogOut className="text-state-error-light opacity-70 w-8 h-8" />
+              </span>
+              <span className="text-sm  text-secondary">خروج</span>
+            </span>
+          </div>
+        ) : (
+          ""
+        )}
+      </div>
+      
+    </>
+  );
+}
+
+export default ProfileNav;
